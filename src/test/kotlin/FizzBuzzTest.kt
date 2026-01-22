@@ -1,0 +1,21 @@
+import org.example.FizzBuzz
+import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
+
+class FizzBuzzTest {
+
+    @ParameterizedTest
+    @ValueSource(ints = [1, 2, 4])
+    @DisplayName("fizzbuzz returns same number")
+    fun fizzBuzz_should_be_return_same_number(number: Int) {
+        //Given
+        val numberExpected = number.toString()
+        val fizzBuzz = FizzBuzz()
+        //Then
+        val numberActual = fizzBuzz.convert(number)
+        //When
+        assertEquals(numberExpected, numberActual)
+    }
+}
