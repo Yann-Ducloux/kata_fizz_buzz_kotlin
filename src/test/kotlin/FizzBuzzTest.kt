@@ -18,4 +18,16 @@ class FizzBuzzTest {
         //When
         assertEquals(numberExpected, numberActual)
     }
+    @ParameterizedTest
+    @ValueSource(ints = [3, 6, 9])
+    @DisplayName("fizzbuzz returns Fizz when number is multiple of three")
+    fun fizzBuzz_should_be_return_Fizz_when_is_multiple_three(number: Int) {
+        //Given
+        val numberExpected = "Fizz"
+        val fizzBuzz = FizzBuzz()
+        //Then
+        val numberActual = fizzBuzz.convert(number)
+        //When
+        assertEquals(numberExpected, numberActual)
+    }
 }
